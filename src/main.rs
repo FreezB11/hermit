@@ -1,23 +1,10 @@
-use std::io::{self, Write};
-use std::process::{Command, Stdio};
+// hermit
+use std::env;
 
-fn main() -> io::Result<()> {
+fn main(){
+    let args: Vec<String> = env::args().collect();
 
-    Command::new("ls").arg("-a").spawn().expect("failed to exec");
+    println!("my path is {}", args[0]);
 
-    let mut child = Command::new("cat")
-                        .stdin(Stdio::piped())
-                        .stdout(Stdio::inherit()) // what this does is this inherits the parent stdio
-                        .spawn()?;
-
-    let child_stdin = child.stdin.as_mut().unwrap();
-    child_stdin.write_all(b"hello this from the piped cat\n")?;
-
-    let out = child.wait_with_output()?;
-
-    println!("output = {:?}", out);
-    
-    println!("Hello, world!");
-
-    Ok(())
+    println!("# of args: {}", args.len() -1);
 }
