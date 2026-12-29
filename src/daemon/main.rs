@@ -2,7 +2,7 @@
 mod exec;
 
 use std::net::{TcpListener, TcpStream};
-use std::io::Read;
+use std::io::{Read, Write};
 
 use crate::exec::cmd_run;
 
@@ -41,7 +41,7 @@ fn handle_client(mut stream: TcpStream){
                 if !output.stderr.is_empty() {
                     eprintln!("[STDERR]\n{}", String::from_utf8_lossy(&output.stderr));
                 }
-                
+                stream.write_all(&output.stdout).unwrap();
             }
             Err(e) => {
                 println!("Error reading stream: {}", e);
